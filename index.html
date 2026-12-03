@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>فطومي 🤍</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffe3ea">
+<meta property="og:title" content="لفطومي 🤍">
+<meta property="og:description" content="رسالة صغيرة من القلب، بانتظارك 💌">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%97%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;800&family=Pacifico&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#fff4f6; --bg2:#ffe3ea; --pink:#ff7a9c; --rose:#ff4d79; --lav:#d9c2f0; --peach:#ffd3b6;
+  --ink:#5b2a40; --soft:#8c5a70; --card:rgba(255,255,255,.82);
+  --body:'Cairo',system-ui,sans-serif; --title:'Aref Ruqaa','Cairo',serif;
+}
+html[lang=en]{ --body:'Quicksand','Cairo',system-ui,sans-serif; --title:'Pacifico','Quicksand',cursive; }
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0; font-family:var(--body); color:var(--ink); min-height:100vh;
+  background:
+    radial-gradient(900px 600px at 10% -10%, #ffd9e4 0%, transparent 60%),
+    radial-gradient(800px 600px at 110% 10%, #eadcff 0%, transparent 55%),
+    radial-gradient(900px 700px at 50% 120%, #ffe6d3 0%, transparent 60%),
+    linear-gradient(180deg,var(--bg1),var(--bg2));
+  background-attachment:fixed; overflow-x:hidden;
+}
+body.locked{overflow:hidden}
+button{font-family:inherit;color:inherit}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+main{position:relative;z-index:2;visibility:hidden}
+body.ready main{visibility:visible}
+
+/* ---------- language button ---------- */
+#langBtn{position:fixed;top:max(12px,env(safe-area-inset-top));inset-inline-start:12px;z-index:40;
+  border:0;border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;cursor:pointer;
+  background:rgba(255,255,255,.85);box-shadow:0 4px 14px rgba(255,77,121,.18);color:var(--rose)}
+
+/* ---------- gate / envelope ---------- */
+#gate{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;
+  padding:20px;text-align:center;transition:opacity .9s ease,transform .9s ease}
+#gate.gone{opacity:0;transform:scale(1.06);pointer-events:none}
+.gate-title{font-family:var(--title);font-size:clamp(30px,8vw,46px);color:var(--rose);text-shadow:0 2px 0 #fff}
+.gate-hint{color:var(--soft);font-weight:600;animation:pulse 2s ease-in-out infinite}
+.envelope{position:relative;width:min(290px,78vw);aspect-ratio:290/190;border:0;background:none;padding:0;cursor:pointer;
+  animation:bob 3.2s ease-in-out infinite;filter:drop-shadow(0 18px 24px rgba(255,77,121,.25))}
+.envelope span{position:absolute;display:block}
+.env-back{inset:0;background:#ff9db6;border-radius:14px}
+.envelope .env-letter{left:6%;right:6%;top:8%;bottom:8%;background:#fff;border-radius:10px;z-index:1;transition:transform 1s cubic-bezier(.3,1.3,.5,1);
+  display:flex;align-items:flex-start;justify-content:center;padding-top:12px;font-size:36px;
+  background-image:repeating-linear-gradient(transparent 0 22px,rgba(255,122,156,.22) 22px 23px)}
+.env-front{inset:0;z-index:2;background:#ffb3c6;border-radius:14px;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
+.env-flap{inset:0;z-index:3;background:#ff86a5;border-radius:14px 14px 0 0;clip-path:polygon(0 0,100% 0,50% 58%);
+  transform-origin:50% 0;transition:transform .7s ease}
+.env-seal{left:50%;top:52%;transform:translate(-50%,-50%);z-index:4;font-size:34px;transition:opacity .3s,transform .3s}
+#gate.open .env-flap{transform:rotateX(180deg);z-index:0}
+#gate.open .env-seal{opacity:0;transform:translate(-50%,-50%) scale(1.8)}
+#gate.open .env-letter{transform:translateY(-62%) scale(1.05);transition-delay:.55s}
+#gate.open .envelope{animation:none}
+#gate.open .gate-hint{opacity:0}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-12px) rotate(1.2deg)}}
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+
+/* ---------- hero ---------- */
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:70px 20px 40px}
+.bear{width:min(250px,62vw);height:auto;animation:bear 3.4s ease-in-out infinite;filter:drop-shadow(0 14px 18px rgba(255,77,121,.22))}
+.bear .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.2s infinite}
+.bear .hbeat{transform-box:fill-box;transform-origin:center;animation:beat 1.2s ease-in-out infinite}
+@keyframes bear{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-10px) rotate(1.5deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+.name{font-family:var(--title);font-weight:700;font-size:clamp(64px,19vw,128px);line-height:1.15;margin:8px 0 0;
+  background:linear-gradient(90deg,#ff4d79,#ff9db6,#c79cf2,#ff4d79);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:300% 0}}
+.tag{font-size:clamp(18px,4.6vw,24px);color:var(--soft);font-weight:600;margin:4px 0 0}
+.scroll-hint{margin-top:34px;color:var(--pink);font-weight:700;animation:pulse 2s infinite}
+.scroll-hint b{display:block;font-size:26px;animation:bob2 1.6s ease-in-out infinite}
+@keyframes bob2{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+/* ---------- sections ---------- */
+.sec{max-width:780px;margin:0 auto;padding:54px 20px}
+.sec h2{font-family:var(--title);font-size:clamp(30px,7vw,44px);color:var(--rose);text-align:center;margin:0 0 8px;font-weight:700}
+.sub{text-align:center;color:var(--soft);margin:0 0 26px;font-weight:600}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+
+/* letter */
+.paper{position:relative;background:#fffdf9;border-radius:18px;padding:34px 26px 18px;font-size:19px;line-height:34px;
+  background-image:repeating-linear-gradient(transparent 0 33px,rgba(255,122,156,.2) 33px 34px);
+  box-shadow:0 16px 40px rgba(255,77,121,.16);transform:rotate(-.5deg);min-height:200px;cursor:pointer}
+.paper::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:28px;margin-left:-55px;transform:rotate(-3deg);
+  background:repeating-linear-gradient(45deg,#ffc2d1 0 8px,#ffd9e3 8px 16px);opacity:.9;border-radius:4px}
+.paper p{margin:0 0 34px}
+.paper p:first-child{font-weight:800;color:var(--rose)}
+.w{opacity:0;transition:opacity .4s ease}
+.w.on{opacity:1}
+.sign{margin-top:-6px;padding-bottom:12px;text-align:end;color:var(--rose);font-weight:800}
+
+/* reasons */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr);gap:18px}}
+.flip{display:block;width:100%;perspective:900px;height:178px;border:0;background:none;padding:0;cursor:pointer}
+.flip-in{display:block;position:relative;width:100%;height:100%;transition:transform .65s cubic-bezier(.3,1.2,.4,1);transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px;text-align:center;
+  box-shadow:0 10px 24px rgba(255,77,121,.14)}
+.front{background:var(--card)}
+.front .em{font-size:44px;line-height:1}
+.front .tt{font-weight:800;font-size:19px;color:var(--rose)}
+.back{transform:rotateY(180deg);background:linear-gradient(145deg,#ff9db6,#c79cf2);color:#fff;font-weight:600;font-size:15px;line-height:1.7}
+
+/* tap heart */
+.tapbox{text-align:center}
+#bigHeart{border:0;background:none;cursor:pointer;font-size:clamp(110px,32vw,170px);line-height:1;padding:6px 18px;position:relative;
+  transition:transform .12s;filter:drop-shadow(0 12px 16px rgba(255,77,121,.35));user-select:none;-webkit-user-select:none}
+#bigHeart:active{transform:scale(.86)}
+#bigHeart.beat{animation:beat2 .35s ease}
+@keyframes beat2{50%{transform:scale(1.18)}}
+.count{font-weight:800;font-size:22px;color:var(--rose)}
+#tapMsg{min-height:30px;margin-top:6px;font-weight:700;color:var(--soft)}
+.fl{position:fixed;z-index:20;pointer-events:none;font-weight:800;color:var(--rose);animation:flt 1s ease-out forwards}
+@keyframes flt{to{transform:translateY(-90px);opacity:0}}
+
+/* dose */
+.dosebox{background:var(--card);border-radius:26px;padding:26px 20px;text-align:center;box-shadow:0 14px 34px rgba(255,77,121,.14)}
+#doseText{min-height:92px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;line-height:1.8;margin-bottom:14px;padding:0 6px}
+#doseText.pop{animation:popin .55s cubic-bezier(.3,1.5,.5,1)}
+@keyframes popin{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+.btn{border:0;border-radius:999px;padding:14px 28px;font-weight:800;font-size:17px;cursor:pointer;color:#fff;
+  background:linear-gradient(135deg,#ff6b95,#ff9db6);box-shadow:0 10px 22px rgba(255,77,121,.32);transition:transform .12s}
+.btn:active{transform:scale(.95)}
+
+/* coupons */
+.coupons{display:grid;gap:14px}
+@media(min-width:640px){.coupons{grid-template-columns:1fr 1fr}}
+.cp{position:relative;display:flex;align-items:center;gap:14px;text-align:start;border:2px dashed #ff9db6;border-radius:20px;
+  background:var(--card);padding:16px 18px;cursor:pointer;overflow:hidden;transition:transform .15s}
+.cp:active{transform:scale(.98)}
+.cp .em{font-size:36px}
+.cp .ct{display:block;font-weight:800;font-size:17px;line-height:1.5;text-align:start}
+.cp .cs{display:block;font-weight:600;font-size:13px;color:var(--soft)}
+.cp.used{background:#fff0f4;border-style:solid;border-color:#ff4d79;padding-top:30px}
+.cp.used::after{content:attr(data-stamp);position:absolute;inset-inline-end:10px;top:7px;transform:rotate(-3deg);
+  font-weight:800;color:#fff;background:var(--rose);border-radius:999px;padding:2px 12px;font-size:12px;animation:stamp .4s cubic-bezier(.3,1.8,.5,1)}
+@keyframes stamp{from{transform:rotate(-3deg) scale(2.2);opacity:0}}
+
+/* hug */
+.center{text-align:center}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,40px);z-index:60;max-width:90vw;background:#fff;color:var(--ink);font-weight:700;
+  padding:13px 20px;border-radius:16px;box-shadow:0 12px 30px rgba(255,77,121,.28);opacity:0;pointer-events:none;transition:.4s;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#hug{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;
+  background:rgba(255,228,236,.94);text-align:center;cursor:pointer}
+#hug.show{display:flex;animation:fadein .4s}
+#hug .bear{width:min(300px,70vw);animation:squeeze 1.6s ease-in-out infinite}
+@keyframes squeeze{0%,100%{transform:scale(1)}50%{transform:scale(1.1,.94)}}
+@keyframes fadein{from{opacity:0}}
+#hug p{font-family:var(--title);font-size:clamp(24px,6vw,34px);color:var(--rose);margin:0;max-width:520px;line-height:1.6}
+footer{position:relative;z-index:2;text-align:center;padding:30px 20px 60px;color:var(--soft);font-weight:700}
+footer small{display:block;margin-top:6px;font-weight:600;opacity:.8}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body class="locked">
+
+<canvas id="fx"></canvas>
+<button id="langBtn" type="button" aria-label="language">EN</button>
+
+<template id="bearTpl">
+<svg viewBox="0 0 220 230" class="bear" aria-hidden="true">
+  <circle cx="62" cy="52" r="24" fill="#e9b48f"/><circle cx="62" cy="52" r="12" fill="#ffb7c8"/>
+  <circle cx="158" cy="52" r="24" fill="#e9b48f"/><circle cx="158" cy="52" r="12" fill="#ffb7c8"/>
+  <ellipse cx="110" cy="176" rx="52" ry="46" fill="#f0c2a0"/>
+  <ellipse cx="110" cy="184" rx="32" ry="30" fill="#ffe6d4"/>
+  <circle cx="110" cy="98" r="58" fill="#f0c2a0"/>
+  <ellipse cx="110" cy="118" rx="26" ry="20" fill="#ffe6d4"/>
+  <ellipse cx="72" cy="116" rx="12" ry="8" fill="#ff9db6" opacity=".7"/>
+  <ellipse cx="148" cy="116" rx="12" ry="8" fill="#ff9db6" opacity=".7"/>
+  <g class="eyes">
+    <ellipse cx="86" cy="98" rx="6" ry="8" fill="#4a2a35"/><ellipse cx="134" cy="98" rx="6" ry="8" fill="#4a2a35"/>
+    <circle cx="88" cy="95" r="2.2" fill="#fff"/><circle cx="136" cy="95" r="2.2" fill="#fff"/>
+  </g>
+  <ellipse cx="110" cy="112" rx="7" ry="5" fill="#4a2a35"/>
+  <path d="M100 122 Q110 132 120 122" stroke="#4a2a35" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <ellipse cx="62" cy="168" rx="16" ry="26" fill="#e9b48f" transform="rotate(25 62 168)"/>
+  <ellipse cx="158" cy="168" rx="16" ry="26" fill="#e9b48f" transform="rotate(-25 158 168)"/>
+  <path class="hbeat" d="M110 208 C78 184 80 158 100 158 C106 158 110 162 110 167 C110 162 114 158 120 158 C140 158 142 184 110 208Z" fill="#ff4d79"/>
+  <ellipse cx="96" cy="170" rx="5" ry="3" fill="#fff" opacity=".6" transform="rotate(-30 96 170)"/>
+</svg>
+</template>
+
+<div id="gate">
+  <div class="gate-title" data-i18n="gateTitle"></div>
+  <button id="envelope" class="envelope" type="button" aria-label="open the letter">
+    <span class="env-back"></span>
+    <span class="env-letter">💌</span>
+    <span class="env-front"></span>
+    <span class="env-flap"></span>
+    <span class="env-seal">💗</span>
+  </button>
+  <div class="gate-hint" data-i18n="gateHint"></div>
+</div>
+
+<main>
+  <header class="hero rv">
+    <div id="heroBear"></div>
+    <h1 class="name" data-i18n="name"></h1>
+    <p class="tag" data-i18n="heroTag"></p>
+    <div class="scroll-hint"><span data-i18n="scrollHint"></span><b>⌄</b></div>
+  </header>
+
+  <section class="sec rv" id="letterSec">
+    <h2 data-i18n="letterH"></h2>
+    <p class="sub" data-i18n="letterSub"></p>
+    <div class="paper" id="paper"><div id="letterBody"></div><div class="sign" data-i18n="sign"></div></div>
+  </section>
+
+  <section class="sec rv">
+    <h2 data-i18n="reasonsH"></h2>
+    <p class="sub" data-i18n="reasonsSub"></p>
+    <div class="grid" id="reasons"></div>
+  </section>
+
+  <section class="sec rv tapbox">
+    <h2 data-i18n="tapH"></h2>
+    <button id="bigHeart" type="button" aria-label="heart">💗</button>
+    <div class="count"><span id="tapNum">0</span> <span id="tapLbl"></span></div>
+    <div id="tapMsg"></div>
+  </section>
+
+  <section class="sec rv">
+    <h2 data-i18n="doseH"></h2>
+    <div class="dosebox">
+      <div id="doseText" data-i18n="doseStart"></div>
+      <button id="doseBtn" class="btn" type="button" data-i18n="doseBtn"></button>
+    </div>
+  </section>
+
+  <section class="sec rv">
+    <h2 data-i18n="couponH"></h2>
+    <p class="sub" data-i18n="couponSub"></p>
+    <div class="coupons" id="coupons"></div>
+  </section>
+
+  <section class="sec rv center">
+    <h2 data-i18n="hugH"></h2>
+    <p class="sub" data-i18n="hugSub"></p>
+    <button id="hugBtn" class="btn" type="button" data-i18n="hugBtn"></button>
+  </section>
+</main>
+
+<footer>
+  <div data-i18n="footA"></div>
+  <small data-i18n="footB"></small>
+</footer>
+
+<div id="hug" role="dialog" aria-modal="true"><div id="hugBear"></div><p data-i18n="hugText"></p></div>
+<div id="toast" role="status"></div>
+
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ================= TEXT (Arabic + English) ================= */
+const T = {
+ar: {
+  title: 'فطومي 🤍', name: 'فطومي',
+  gateTitle: 'وصلتك رسالة 💌', gateHint: 'اضغطي على الظرف لتفتحيه',
+  heroTag: 'أحلى قلب في الدنيا 🤍', scrollHint: 'انزلي، في أشياء تنتظرك',
+  letterH: 'رسالة من قلبي', letterSub: '(اضغطي على الورقة لتظهر كلها)',
+  letter: [
+    'فطومي حبيبتي 🤍',
+    'أعرف أن بعض الكلام يوجع، وأن هناك أصواتًا تحاول أن تقنعك بشيء ليس فيك أبدًا. لكن اسمعي هذا مني أنا، الذي يراكِ بعين الحب كل يوم.',
+    'أنتِ قلبٌ كبير، ونيّةٌ صافية، وحنانٌ لا يخفى على أحد. كل مرة تهتمين فيها وتتعبين وتعطين دون أن تنتظري شيئًا، فهذا ليس تقصيرًا، هذا هو الحب بعينه.',
+    'ومن تخاف أن تقصّر في حق أحبّائها، فهي في الغالب أبعد الناس عن التقصير. خوفك وحرصك وحدهما دليل على قلبك.',
+    'ومن يرى فيكِ غير ذلك، فهو يتكلم من جرحه هو، لا من حقيقتك.',
+    'أنا هنا، فخورٌ بكِ، ودائمًا في صفّك 🤍'
+  ],
+  sign: '— من الذي يحبك كثيرًا',
+  reasonsH: 'لماذا أنتِ مميزة؟', reasonsSub: '(اضغطي على كل بطاقة)',
+  reasons: [
+    ['🌷','حنانك','تعطين الدفء لكل من حولك دون أن يطلب منك أحد.'],
+    ['😊','ضحكتك','ضحكتك تُصلح يومًا كاملًا، حتى يومي أنا.'],
+    ['💪','قوتك','مررتِ بأشياء كثيرة وما زلتِ واقفة، وهذا ليس سهلًا أبدًا.'],
+    ['🧸','قلبك الطيب','نيّتك صافية، وهذا يُرى حتى لو تجاهله البعض.'],
+    ['✨','اهتمامك','تلاحظين التفاصيل الصغيرة التي لا يلاحظها أحد.'],
+    ['🤍','وجودك','وجودك في حياتي هو من أجمل ما حصل لي.']
+  ],
+  tapH: 'اضغطي على القلب', tapCount: 'ضغطة حب',
+  taps: {10:'عشر ضغطات! 😍', 25:'كمّلي كمّلي 🥰', 50:'خمسون! ألا تتعبين من الحب؟ 😂', 100:'مئة ضغطة! سأردّ عليها بمئة قبلة 😘', 200:'حسنًا حسنًا، أنتِ رسميًا ملكة القلوب 👑', 500:'وأنا لن أتعب من حبك أبدًا 🤍'},
+  doseH: 'جرعة حب سريعة', doseStart: 'اضغطي على الزر وستعرفين 💊', doseBtn: 'أعطيني جرعة 💗', doseAgain: 'جرعة ثانية 💗',
+  doses: [
+    'أنتِ أكثر من يستحق أن يكون سعيدًا اليوم.',
+    'قلبك الجميل أمانة، فاعتني به كما تعتنين بغيرك.',
+    'أنتِ لستِ كما يقولون، أنتِ كما أراكِ أنا: رائعة.',
+    'حتى في أصعب أيامك، أنتِ أقوى مما تظنين.',
+    'ابتسمي، فأنتِ أجمل عندما تبتسمين، وأنا أحب ذلك.',
+    'لا يهم ماذا يقول الناس، المهم ما تعرفينه أنتِ عن نفسك.',
+    'أنتِ كافية، تمامًا كما أنتِ.',
+    'أفتخر بكِ أكثر مما تتخيلين.',
+    'خذي نفسًا عميقًا الآن، وتذكري أن هناك من يحبك بصدق.',
+    'أخطاؤك لا تُنقص من قيمتك، فكلنا بشر وكلنا نتعلم.',
+    'قلبك كبير بما يكفي ليحتمل الدنيا كلها.',
+    'إن تعبتِ فارتاحي، فلستِ مضطرة أن تكوني قوية طوال الوقت.',
+    'أنتِ سبب من أسباب ابتسامتي اليوم.',
+    'ليس أجمل من اسمك إلا صاحبته 🤍',
+    'لو استطعت لأهديتك كل الأيام الجميلة.',
+    'أنتِ لستِ وحدك، أنا هنا دائمًا.'
+  ],
+  couponH: 'كوبونات حب 🎟️', couponSub: 'اضغطي على الكوبون لتستخدميه، ثم أرسلي لي لقطة شاشة وأنا أنفّذه فورًا 😘',
+  coupons: [['🫂','حضن طويل جدًا'],['☕','قهوة أو حلا على حسابي'],['👂','جلسة فضفضة، أسمعك بلا مقاطعة'],['🌙','مكالمة قبل النوم'],['🎬','فيلم تختارينه أنتِ'],['🌸','مفاجأة صغيرة جدًا']],
+  couponUse: 'اضغطي لتستخدميه', stamp: 'جاهز للتنفيذ ✅',
+  couponToast: 'تم! أرسلي لي لقطة شاشة لهذا الكوبون 😘',
+  hugH: 'إذا احتجتِ حضنًا', hugSub: 'حتى لو كنت بعيدًا، سأرسله لك الآن', hugBtn: 'أحتاج حضنًا 🫂',
+  hugText: 'وصلك حضنٌ كبير ودافئ 🤍 وأنا دائمًا هنا',
+  footA: 'صُنع بحب خصيصًا لفطومي 🤍', footB: 'اضغطي في أي مكان لتطير القلوب ✨'
+},
+en: {
+  title: 'Fatoomi 🤍', name: 'Fatoomi',
+  gateTitle: 'A letter for you 💌', gateHint: 'Tap the envelope to open it',
+  heroTag: 'The sweetest heart in the world 🤍', scrollHint: 'Scroll down, there is more waiting for you',
+  letterH: 'A letter from my heart', letterSub: '(tap the paper to show it all)',
+  letter: [
+    'My Fatoomi 🤍',
+    'I know some words hurt, and some voices try to convince you of things that are not you at all. But hear it from me, the one who sees you with love every single day.',
+    'You have a big heart, pure intentions, and a tenderness nobody can miss. Every time you care, get tired, and give without waiting for anything back, that is not falling short. That is love itself.',
+    'And someone who worries about falling short for the people she loves is usually the furthest from it. Your worry and your care alone prove your heart.',
+    'Anyone who sees something else in you is speaking from their own hurt, not from your truth.',
+    'I am here, I am proud of you, and I am always on your side 🤍'
+  ],
+  sign: '— The one who loves you so much',
+  reasonsH: 'Why are you so special?', reasonsSub: '(tap each card)',
+  reasons: [
+    ['🌷','Your tenderness','You give warmth to everyone around you without anyone asking.'],
+    ['😊','Your smile','Your smile can fix a whole day, even mine.'],
+    ['💪','Your strength','You have been through so much and you are still standing. That is never easy.'],
+    ['🧸','Your kind heart','Your intentions are pure, and that shows even when some people ignore it.'],
+    ['✨','Your care','You notice the little details nobody else does.'],
+    ['🤍','You being you','Having you in my life is one of the best things that ever happened to me.']
+  ],
+  tapH: 'Tap the heart', tapCount: 'love taps',
+  taps: {10:'Ten taps! 😍', 25:'Keep going, keep going 🥰', 50:'Fifty! Do you never get tired of love? 😂', 100:'A hundred taps! I will answer with a hundred kisses 😘', 200:'Okay okay, you are officially the queen of hearts 👑', 500:'And I will never get tired of loving you 🤍'},
+  doseH: 'A quick dose of love', doseStart: 'Press the button and you will see 💊', doseBtn: 'Give me a dose 💗', doseAgain: 'Another dose 💗',
+  doses: [
+    'You are the one who most deserves to be happy today.',
+    'Your beautiful heart is precious, so take care of it the way you take care of others.',
+    'You are not what they say. You are what I see: wonderful.',
+    'Even on your hardest days, you are stronger than you think.',
+    'Smile, you are even prettier when you do, and I love that.',
+    'It does not matter what people say. What matters is what you know about yourself.',
+    'You are enough, exactly as you are.',
+    'I am prouder of you than you can imagine.',
+    'Take a deep breath now, and remember that someone loves you truly.',
+    'Your mistakes do not shrink your worth. We are all human and we are all learning.',
+    'Your heart is big enough to hold the whole world.',
+    'If you are tired, rest. You do not have to be strong all the time.',
+    'You are one of the reasons I smiled today.',
+    'Nothing is lovelier than your name except the girl who carries it 🤍',
+    'If I could, I would gift you every beautiful day.',
+    'You are not alone. I am always here.'
+  ],
+  couponH: 'Love coupons 🎟️', couponSub: 'Tap a coupon to use it, then send me a screenshot and I will do it right away 😘',
+  coupons: [['🫂','One very long hug'],['☕','Coffee or dessert on me'],['👂','A vent session, I listen without interrupting'],['🌙','A call before sleep'],['🎬','A movie of your choice'],['🌸','A tiny surprise']],
+  couponUse: 'Tap to use it', stamp: 'Ready to redeem ✅',
+  couponToast: 'Done! Send me a screenshot of this coupon 😘',
+  hugH: 'If you need a hug', hugSub: 'Even if I am far away, I will send it right now', hugBtn: 'I need a hug 🫂',
+  hugText: 'A big warm hug just reached you 🤍 and I am always here',
+  footA: 'Made with love, just for Fatoomi 🤍', footB: 'Tap anywhere to make hearts fly ✨'
+}
+};
+let lang = store.get('f_lang', 'ar');
+if (!T[lang]) lang = 'ar';
+const t = () => T[lang];
+const nf = n => n.toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-US');
+
+/* ================= bear ================= */
+const bearTpl = $('#bearTpl');
+$('#heroBear').appendChild(bearTpl.content.cloneNode(true));
+$('#hugBear').appendChild(bearTpl.content.cloneNode(true));
+
+/* ================= canvas hearts ================= */
+const cv = $('#fx'), cx = cv.getContext('2d');
+let W = 0, H = 0;
+function size(){
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+addEventListener('resize', size); size();
+const COLORS = ['#ff7a9c', '#ff4d79', '#ffb3c6', '#d9c2f0', '#ffd3b6', '#ffffff'];
+const ps = [];
+const rand = (a, b) => a + Math.random() * (b - a);
+function drawHeart(x, y, s, rot, col, a){
+  cx.save(); cx.translate(x, y); cx.rotate(rot); cx.globalAlpha = a; cx.fillStyle = col;
+  cx.beginPath(); cx.moveTo(0, s * .35);
+  cx.bezierCurveTo(-s, -s * .3, -s * .5, -s, 0, -s * .45);
+  cx.bezierCurveTo(s * .5, -s, s, -s * .3, 0, s * .35);
+  cx.fill(); cx.restore();
+}
+function ambient(){
+  ps.push({x: rand(0, W), y: H + 20, vx: 0, vy: -rand(.35, .95), s: rand(6, 15), rot: rand(-.5, .5), vr: rand(-.01, .01),
+    col: COLORS[(Math.random() * COLORS.length) | 0], a: rand(.35, .65), ph: rand(0, 6.28), amb: true, life: 1});
+}
+function burst(x, y, n){
+  if (reduceMotion) n = Math.min(n, 6);
+  for (let i = 0; i < n; i++){
+    const ang = rand(0, 6.28), sp = rand(2, 7);
+    ps.push({x, y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - 2, s: rand(7, 17), rot: rand(-1, 1), vr: rand(-.08, .08),
+      col: COLORS[(Math.random() * COLORS.length) | 0], a: 1, g: .14, life: rand(50, 95), age: 0});
+  }
+}
+function frame(){
+  cx.clearRect(0, 0, W, H);
+  if (!reduceMotion && ps.length < 70 && Math.random() < .06) ambient();
+  for (let i = ps.length - 1; i >= 0; i--){
+    const p = ps[i];
+    if (p.amb){
+      p.ph += .02; p.x += Math.sin(p.ph) * .5; p.y += p.vy; p.rot += p.vr;
+      if (p.y < -30) { ps.splice(i, 1); continue; }
+      drawHeart(p.x, p.y, p.s, p.rot, p.col, p.a);
+    } else {
+      p.vy += p.g; p.x += p.vx; p.y += p.vy; p.vx *= .985; p.rot += p.vr; p.age++;
+      const a = Math.max(0, 1 - p.age / p.life);
+      if (a <= 0 || p.y > H + 40) { ps.splice(i, 1); continue; }
+      drawHeart(p.x, p.y, p.s, p.rot, p.col, a);
+    }
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+addEventListener('pointerdown', e => { if (!$('#hug').classList.contains('show')) burst(e.clientX, e.clientY, 7); });
+
+/* ================= toast ================= */
+let toastTimer;
+function toast(msg){
+  const el = $('#toast'); el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+}
+
+/* ================= letter (word by word) ================= */
+let letterStarted = false, letterTimer = null, letterWords = [];
+function renderLetter(){
+  clearInterval(letterTimer);
+  const body = $('#letterBody'); body.innerHTML = ''; letterWords = [];
+  t().letter.forEach(par => {
+    const p = document.createElement('p');
+    par.split(' ').forEach((w, i, arr) => {
+      const s = document.createElement('span'); s.className = 'w'; s.textContent = w + (i < arr.length - 1 ? ' ' : '');
+      p.appendChild(s); letterWords.push(s);
+    });
+    body.appendChild(p);
+  });
+  if (letterStarted) letterWords.forEach(s => s.classList.add('on'));
+}
+function startLetter(){
+  if (letterStarted) return; letterStarted = true;
+  let i = 0;
+  letterTimer = setInterval(() => {
+    if (i >= letterWords.length) { clearInterval(letterTimer); return; }
+    letterWords[i++].classList.add('on');
+  }, reduceMotion ? 5 : 85);
+}
+$('#paper').addEventListener('click', () => { letterStarted = true; clearInterval(letterTimer); letterWords.forEach(s => s.classList.add('on')); });
+
+/* ================= reasons ================= */
+function renderReasons(){
+  const box = $('#reasons'); box.innerHTML = '';
+  t().reasons.forEach(([em, tt, tx]) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'flip';
+    b.innerHTML = '<span class="flip-in"><span class="face front"><span class="em"></span><span class="tt"></span></span><span class="face back"></span></span>';
+    b.querySelector('.em').textContent = em; b.querySelector('.tt').textContent = tt; b.querySelector('.back').textContent = tx;
+    b.addEventListener('click', e => { b.classList.toggle('on'); const r = b.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 10); });
+    box.appendChild(b);
+  });
+}
+
+/* ================= tap heart ================= */
+let taps = store.get('f_taps', 0);
+function updateTap(){ $('#tapNum').textContent = nf(taps); $('#tapLbl').textContent = t().tapCount; }
+$('#bigHeart').addEventListener('click', e => {
+  taps++; store.set('f_taps', taps); updateTap();
+  const h = $('#bigHeart'); h.classList.remove('beat'); void h.offsetWidth; h.classList.add('beat');
+  const r = h.getBoundingClientRect();
+  burst(r.left + r.width / 2, r.top + r.height / 2, 9);
+  const f = document.createElement('div'); f.className = 'fl'; f.textContent = '+1 🤍';
+  f.style.left = (r.left + r.width / 2 + rand(-40, 40)) + 'px'; f.style.top = (r.top + 10) + 'px';
+  document.body.appendChild(f); setTimeout(() => f.remove(), 1000);
+  const m = t().taps[taps]; if (m) $('#tapMsg').textContent = m;
+});
+$('#bigHeart').addEventListener('pointerdown', e => e.stopPropagation());
+
+/* ================= dose ================= */
+let lastDose = -1, doseShown = false;
+$('#doseBtn').addEventListener('click', e => {
+  const arr = t().doses; let i; do { i = (Math.random() * arr.length) | 0; } while (i === lastDose && arr.length > 1);
+  lastDose = i; doseShown = true;
+  const el = $('#doseText'); el.removeAttribute('data-i18n'); el.textContent = arr[i];
+  el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
+  $('#doseBtn').textContent = t().doseAgain;
+  const r = e.currentTarget.getBoundingClientRect(); burst(r.left + r.width / 2, r.top, 16);
+});
+
+/* ================= coupons ================= */
+let used = store.get('f_coupons', []);
+function renderCoupons(){
+  const box = $('#coupons'); box.innerHTML = '';
+  t().coupons.forEach(([em, tx], i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'cp' + (used.includes(i) ? ' used' : '');
+    b.dataset.stamp = t().stamp;
+    b.innerHTML = '<span class="em"></span><span class="ct"><span class="tx"></span><span class="cs"></span></span>';
+    b.querySelector('.em').textContent = em; b.querySelector('.tx').textContent = tx; b.querySelector('.cs').textContent = t().couponUse;
+    b.addEventListener('click', () => {
+      if (!used.includes(i)) { used.push(i); store.set('f_coupons', used); b.classList.add('used'); }
+      toast(t().couponToast);
+      const r = b.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 18);
+    });
+    box.appendChild(b);
+  });
+}
+
+/* ================= hug ================= */
+$('#hugBtn').addEventListener('click', () => {
+  $('#hug').classList.add('show'); burst(W / 2, H / 2, 40);
+  let n = 0; const id = setInterval(() => { burst(rand(40, W - 40), rand(60, H * .5), 8); if (++n > 6) clearInterval(id); }, 260);
+});
+$('#hug').addEventListener('click', () => $('#hug').classList.remove('show'));
+
+/* ================= language ================= */
+function applyLang(){
+  const d = document.documentElement; d.lang = lang; d.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.title = t().title;
+  $$('[data-i18n]').forEach(el => { const v = t()[el.dataset.i18n]; if (v !== undefined) el.textContent = v; });
+  $('#langBtn').textContent = lang === 'ar' ? 'EN' : 'عربي';
+  renderLetter(); renderReasons(); renderCoupons(); updateTap();
+  $('#tapMsg').textContent = '';
+  if (doseShown && lastDose >= 0) { $('#doseText').textContent = t().doses[lastDose]; $('#doseBtn').textContent = t().doseAgain; }
+}
+$('#langBtn').addEventListener('click', () => { lang = lang === 'ar' ? 'en' : 'ar'; store.set('f_lang', lang); applyLang(); });
+applyLang();
+
+/* ================= gate ================= */
+let opened = false;
+function openGate(){
+  if (opened) return; opened = true;
+  $('#gate').classList.add('open');
+  setTimeout(() => burst(W / 2, H / 2, 34), 700);
+  setTimeout(() => {
+    $('#gate').classList.add('gone');
+    document.body.classList.remove('locked'); document.body.classList.add('ready');
+    reveal(); burst(W / 2, H * .4, 30);
+  }, 2100);
+  setTimeout(() => { const g = $('#gate'); if (g) g.remove(); }, 3200);
+}
+$('#envelope').addEventListener('click', openGate);
+
+function reveal(){
+  const io = new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting){
+      en.target.classList.add('in');
+      if (en.target.id === 'letterSec') setTimeout(startLetter, 700);
+      io.unobserve(en.target);
+    }
+  }), {threshold: .18});
+  $$('.rv').forEach(el => io.observe(el));
+}
+})();
+</script>
+</body>
+</html>
