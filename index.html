@@ -232,6 +232,12 @@ footer small{display:block;margin-top:6px;font-weight:600;opacity:.8}
     <div class="grid" id="reasons"></div>
   </section>
 
+  <section class="sec rv">
+    <h2 data-i18n="togetherH"></h2>
+    <p class="sub" data-i18n="togetherSub"></p>
+    <div class="grid" id="together"></div>
+  </section>
+
   <section class="sec rv tapbox">
     <h2 data-i18n="tapH"></h2>
     <button id="bigHeart" type="button" aria-label="heart">💗</button>
@@ -289,8 +295,10 @@ ar: {
     'فطومي حبيبتي 🤍',
     'أعرف أن بعض الكلام يوجع، وأن هناك أصواتًا تحاول أن تقنعك بشيء ليس فيك أبدًا. لكن اسمعي هذا مني أنا، الذي يراكِ بعين الحب كل يوم.',
     'أنتِ قلبٌ كبير، ونيّةٌ صافية، وحنانٌ لا يخفى على أحد. كل مرة تهتمين فيها وتتعبين وتعطين دون أن تنتظري شيئًا، فهذا ليس تقصيرًا، هذا هو الحب بعينه.',
+    'وأنا أرى كيف تحبين أطفالك الخمسة: كيف تتعبين لأجلهم، وتسهرين عليهم، وتبتسمين لهم مهما كان الحمل ثقيلًا. خمسة قلوب صغيرة تكبر في حضنك، وهذا لا يصنعه إلا قلب أمٍّ رائعة.',
     'ومن تخاف أن تقصّر في حق أحبّائها، فهي في الغالب أبعد الناس عن التقصير. خوفك وحرصك وحدهما دليل على قلبك.',
     'ومن يرى فيكِ غير ذلك، فهو يتكلم من جرحه هو، لا من حقيقتك.',
+    'وأكثر ما يسعدني أنك بدأتِ تفتحين لي قلبك وتحكين لي ما يحزنك. شكرًا لأنك تثقين بي، فثقتك أغلى هدية عندي.',
     'أنا هنا، فخورٌ بكِ، ودائمًا في صفّك 🤍'
   ],
   sign: '— من الذي يحبك كثيرًا',
@@ -302,6 +310,13 @@ ar: {
     ['🧸','قلبك الطيب','نيّتك صافية، وهذا يُرى حتى لو تجاهله البعض.'],
     ['✨','اهتمامك','تلاحظين التفاصيل الصغيرة التي لا يلاحظها أحد.'],
     ['🤍','وجودك','وجودك في حياتي هو من أجمل ما حصل لي.']
+  ],
+  togetherH: 'أشياء نحبها معًا', togetherSub: '(اضغطي على كل بطاقة)',
+  together: [
+    ['🚗','مشاوير السيارة','أحلى الأوقات معك على الطريق، بلا وجهة وبلا استعجال.'],
+    ['💬','كلامنا الطويل','نتكلم ونتكلم ولا أملّ منك، وأتمنى لو يطول أكثر.'],
+    ['✨','هروباتنا الصغيرة','الأيام القليلة التي نبتعد فيها عن الدنيا، وهي من أجمل ذكرياتي.'],
+    ['🔑','ثقتك بي','أن تفتحي لي قلبك وتحكي لي ما يحزنك، هذا من أغلى ما أملك.']
   ],
   tapH: 'اضغطي على القلب', tapCount: 'ضغطة حب',
   taps: {10:'عشر ضغطات! 😍', 25:'كمّلي كمّلي 🥰', 50:'خمسون! ألا تتعبين من الحب؟ 😂', 100:'مئة ضغطة! سأردّ عليها بمئة قبلة 😘', 200:'حسنًا حسنًا، أنتِ رسميًا ملكة القلوب 👑', 500:'وأنا لن أتعب من حبك أبدًا 🤍'},
@@ -322,10 +337,12 @@ ar: {
     'أنتِ سبب من أسباب ابتسامتي اليوم.',
     'ليس أجمل من اسمك إلا صاحبته 🤍',
     'لو استطعت لأهديتك كل الأيام الجميلة.',
-    'أنتِ لستِ وحدك، أنا هنا دائمًا.'
+    'أنتِ لستِ وحدك، أنا هنا دائمًا.',
+    'أنتِ الأمان الأول لخمسة قلوب صغيرة، وهذا شرف كبير لا يناله إلا القليلون.',
+    'أنتظر مشوارنا القادم على الطريق، وأنتِ بجانبي.'
   ],
   couponH: 'كوبونات حب 🎟️', couponSub: 'اضغطي على الكوبون لتستخدميه، ثم أرسلي لي لقطة شاشة وأنا أنفّذه فورًا 😘',
-  coupons: [['🫂','حضن طويل جدًا'],['☕','قهوة أو حلا على حسابي'],['👂','جلسة فضفضة، أسمعك بلا مقاطعة'],['🌙','مكالمة قبل النوم'],['🎬','فيلم تختارينه أنتِ'],['🌸','مفاجأة صغيرة جدًا']],
+  coupons: [['🫂','حضن طويل جدًا'],['🚗','مشوار بالسيارة بلا وجهة، وأنتِ تختارين الأغاني'],['☕','قهوة أو حلا على حسابي'],['💬','سهرة كلام بلا ساعة'],['👂','جلسة فضفضة، أسمعك بلا مقاطعة'],['🌙','مكالمة قبل النوم'],['🎬','فيلم تختارينه أنتِ'],['🌸','مفاجأة صغيرة جدًا']],
   couponUse: 'اضغطي لتستخدميه', stamp: 'جاهز للتنفيذ ✅',
   couponToast: 'تم! أرسلي لي لقطة شاشة لهذا الكوبون 😘',
   hugH: 'إذا احتجتِ حضنًا', hugSub: 'حتى لو كنت بعيدًا، سأرسله لك الآن', hugBtn: 'أحتاج حضنًا 🫂',
@@ -341,8 +358,10 @@ en: {
     'My Fatoomi 🤍',
     'I know some words hurt, and some voices try to convince you of things that are not you at all. But hear it from me, the one who sees you with love every single day.',
     'You have a big heart, pure intentions, and a tenderness nobody can miss. Every time you care, get tired, and give without waiting for anything back, that is not falling short. That is love itself.',
+    'And I see how you love your five kids: how you get tired for them, stay up for them, and smile for them however heavy the load. Five little hearts growing in your arms, and only a wonderful mother\'s heart can do that.',
     'And someone who worries about falling short for the people she loves is usually the furthest from it. Your worry and your care alone prove your heart.',
     'Anyone who sees something else in you is speaking from their own hurt, not from your truth.',
+    'What makes me happiest is that you started opening your heart to me and telling me what makes you sad. Thank you for trusting me. Your trust is the best gift I have.',
     'I am here, I am proud of you, and I am always on your side 🤍'
   ],
   sign: '— The one who loves you so much',
@@ -354,6 +373,13 @@ en: {
     ['🧸','Your kind heart','Your intentions are pure, and that shows even when some people ignore it.'],
     ['✨','Your care','You notice the little details nobody else does.'],
     ['🤍','You being you','Having you in my life is one of the best things that ever happened to me.']
+  ],
+  togetherH: 'Things we love together', togetherSub: '(tap each card)',
+  together: [
+    ['🚗','Car rides','My favourite hours are with you on the road, no destination and no rush.'],
+    ['💬','Our long talks','We talk and talk and I never get tired of you. I wish they lasted even longer.'],
+    ['✨','Our little getaways','The few days we step away from the world, some of my best memories.'],
+    ['🔑','Your trust','You opening your heart and telling me what makes you sad is one of the most precious things I have.']
   ],
   tapH: 'Tap the heart', tapCount: 'love taps',
   taps: {10:'Ten taps! 😍', 25:'Keep going, keep going 🥰', 50:'Fifty! Do you never get tired of love? 😂', 100:'A hundred taps! I will answer with a hundred kisses 😘', 200:'Okay okay, you are officially the queen of hearts 👑', 500:'And I will never get tired of loving you 🤍'},
@@ -374,10 +400,12 @@ en: {
     'You are one of the reasons I smiled today.',
     'Nothing is lovelier than your name except the girl who carries it 🤍',
     'If I could, I would gift you every beautiful day.',
-    'You are not alone. I am always here.'
+    'You are not alone. I am always here.',
+    'You are the first safe place for five little hearts, and that is an honour few people get.',
+    'I am waiting for our next drive, with you right next to me.'
   ],
   couponH: 'Love coupons 🎟️', couponSub: 'Tap a coupon to use it, then send me a screenshot and I will do it right away 😘',
-  coupons: [['🫂','One very long hug'],['☕','Coffee or dessert on me'],['👂','A vent session, I listen without interrupting'],['🌙','A call before sleep'],['🎬','A movie of your choice'],['🌸','A tiny surprise']],
+  coupons: [['🫂','One very long hug'],['🚗','A car ride with no destination, you pick the songs'],['☕','Coffee or dessert on me'],['💬','A talking night with no clock'],['👂','A vent session, I listen without interrupting'],['🌙','A call before sleep'],['🎬','A movie of your choice'],['🌸','A tiny surprise']],
   couponUse: 'Tap to use it', stamp: 'Ready to redeem ✅',
   couponToast: 'Done! Send me a screenshot of this coupon 😘',
   hugH: 'If you need a hug', hugSub: 'Even if I am far away, I will send it right now', hugBtn: 'I need a hug 🫂',
@@ -480,9 +508,9 @@ function startLetter(){
 $('#paper').addEventListener('click', () => { letterStarted = true; clearInterval(letterTimer); letterWords.forEach(s => s.classList.add('on')); });
 
 /* ================= reasons ================= */
-function renderReasons(){
-  const box = $('#reasons'); box.innerHTML = '';
-  t().reasons.forEach(([em, tt, tx]) => {
+function renderFlips(id, list){
+  const box = $(id); box.innerHTML = '';
+  list.forEach(([em, tt, tx]) => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'flip';
     b.innerHTML = '<span class="flip-in"><span class="face front"><span class="em"></span><span class="tt"></span></span><span class="face back"></span></span>';
     b.querySelector('.em').textContent = em; b.querySelector('.tt').textContent = tt; b.querySelector('.back').textContent = tx;
@@ -548,7 +576,7 @@ function applyLang(){
   document.title = t().title;
   $$('[data-i18n]').forEach(el => { const v = t()[el.dataset.i18n]; if (v !== undefined) el.textContent = v; });
   $('#langBtn').textContent = lang === 'ar' ? 'EN' : 'عربي';
-  renderLetter(); renderReasons(); renderCoupons(); updateTap();
+  renderLetter(); renderFlips('#reasons', t().reasons); renderFlips('#together', t().together); renderCoupons(); updateTap();
   $('#tapMsg').textContent = '';
   if (doseShown && lastDose >= 0) { $('#doseText').textContent = t().doses[lastDose]; $('#doseBtn').textContent = t().doseAgain; }
 }
